@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glow — a local controller for Shelly bulbs</title>
+  <meta name="description" content="A private, local-only browser controller for the Shelly Multicolor Bulb E27 Gen 3. No cloud, no account, no detours.">
+  <meta name="theme-color" content="#080a0f">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Glow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://georgefejer91.github.io/shelly-glow/">
+  <meta property="og:title" content="Glow — a local controller for Shelly bulbs">
+  <meta property="og:description" content="A private, local-only browser controller for the Shelly Multicolor Bulb E27 Gen 3.">
+  <meta property="og:image" content="https://georgefejer91.github.io/shelly-glow/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#controls">Skip to controls</a>
+
+  <div class="ambient" id="ambient" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--one"></div>
+    <div class="ambient-orb ambient-orb--two"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Glow home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" role="img">
+          <path d="M16 4.5c-5.7 0-10.2 4.4-10.2 9.9 0 3.8 2.2 6.2 4.2 8.3 1.3 1.4 2.2 2.9 2.4 4.7h7.2c.2-1.8 1.1-3.3 2.4-4.7 2-2.1 4.2-4.5 4.2-8.3 0-5.5-4.5-9.9-10.2-9.9Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12.2 30h7.6M13.2 27.3h5.6M13.8 24.7h4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M13 14.5c.6-2 1.7-3.1 3-3.1s2.4 1.1 3 3.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-word">glow<span>.</span></span>
+    </a>
+
+    <div class="topbar-actions">
+      <button class="status-pill" id="statusPill" type="button" aria-haspopup="dialog" aria-controls="connectDialog">
+        <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+        <span id="statusText">Not connected</span>
+      </button>
+      <button class="icon-button" id="deviceButton" type="button" aria-label="Device details" aria-haspopup="dialog" aria-controls="deviceDialog" title="Device details">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.86 2.86-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4.04v-.09A1.7 1.7 0 0 0 8.9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.86-2.86.06-.06A1.7 1.7 0 0 0 4.5 15a1.7 1.7 0 0 0-1.56-1.03H3v-4.04h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.88l-.06-.06L7.06 4.1l.06.06A1.7 1.7 0 0 0 9 4.5a1.7 1.7 0 0 0 1.03-1.56V3h4.04v.09A1.7 1.7 0 0 0 15.1 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.86 2.86-.06.06A1.7 1.7 0 0 0 19.5 9c.2.6.78 1.03 1.41 1.03H21v4.04h-.09A1.7 1.7 0 0 0 19.4 15Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">SHELLY MULTICOLOR BULB · E27 GEN 3</p>
+        <h1 id="heroTitle">Set the mood.<br><em>Stay local.</em></h1>
+        <p class="lede">A tiny controller that talks straight to your bulb over Wi-Fi. No account. No cloud. No detours.</p>
+
+        <div class="connection-note">
+          <span class="signal-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20"><path d="M3.5 8.5a10 10 0 0 1 13 0M6.2 11.4a6.2 6.2 0 0 1 7.6 0M9 14.2a2 2 0 0 1 2 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="16.2" r=".9" fill="currentColor"/></svg>
+          </span>
+          <span id="connectionDetail">Waiting for a bulb</span>
+        </div>
+
+      </div>
+
+      <div class="hero-visual">
+        <div class="bulb-stage" id="bulbStage" data-on="false" data-demo="false">
+          <div class="halo" id="halo" aria-hidden="true"></div>
+          <div class="bulb-shadow" aria-hidden="true"></div>
+
+          <svg class="bulb" viewBox="0 0 240 330" aria-hidden="true">
+            <defs>
+              <linearGradient id="glassGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff" stop-opacity=".3"/>
+                <stop offset=".55" stop-color="#ffffff" stop-opacity=".08"/>
+                <stop offset="1" stop-color="#ffffff" stop-opacity=".02"/>
+              </linearGradient>
+              <radialGradient id="innerGlow">
+                <stop offset="0" stop-color="rgb(var(--glow-rgb))" stop-opacity=".55"/>
+                <stop offset=".55" stop-color="rgb(var(--glow-rgb))" stop-opacity=".18"/>
+                <stop offset="1" stop-color="rgb(var(--glow-rgb))" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="metalGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#8f949d"/>
+                <stop offset=".24" stop-color="#d8dbe1"/>
+                <stop offset=".48" stop-color="#6d727a"/>
+                <stop offset=".72" stop-color="#c5c9d0"/>
+                <stop offset="1" stop-color="#5f646c"/>
+              </linearGradient>
+              <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="7" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <path class="bulb-halo" d="M120 27c-46 0-82 36-82 81 0 31 18 50 33 68 10 12 15 25 16 40h66c1-15 6-28 16-40 15-18 33-37 33-68 0-45-36-81-82-81Z" fill="url(#innerGlow)"/>
+            <path class="bulb-shell" d="M120 20c-47.5 0-86 37.8-86 84.4 0 32 18.5 52.2 34.4 70.3 9.5 10.8 15.6 23 16.8 38.3h69.6c1.2-15.3 7.3-27.5 16.8-38.3 15.9-18.1 34.4-38.3 34.4-70.3C206 57.8 167.5 20 120 20Z" fill="url(#glassGradient)" stroke="rgba(255,255,255,.26)" stroke-width="1.4"/>
+            <path class="bulb-highlight" d="M76 99c0-26 16-47 38-55" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="5" stroke-linecap="round"/>
+            <path class="bulb-filament" d="M101 104c0-16 8-25 19-25s19 9 19 25M106 94v20M134 94v20M106 114h28" fill="none" stroke="rgb(var(--glow-rgb))" stroke-width="3.2" stroke-linecap="round" filter="url(#softGlow)"/>
+            <path class="bulb-neck" d="M91 208h58c0 13 0 24 0 35H91c0-11 0-22 0-35Z" fill="url(#metalGradient)" stroke="rgba(255,255,255,.14)" stroke-width="1"/>
+            <rect class="bulb-base" x="88" y="241" width="64" height="67" rx="13" fill="url(#metalGradient)"/>
+            <path class="bulb-thread" d="M90 254h60M89 267h62M89 280h62M91 293h58" fill="none" stroke="rgba(15,18,23,.42)" stroke-width="3" stroke-linecap="round"/>
+            <path class="bulb-base-shine" d="M96 247v53" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+
+          <button class="power-button" id="powerButton" type="button" aria-pressed="false" aria-label="Turn bulb on">
+            <span class="power-ripple" aria-hidden="true"></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M7.05 5.9a8 8 0 1 0 9.9 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <div class="bulb-caption">
+            <span class="caption-state" id="powerLabel">Off</span>
+            <span class="caption-divider" aria-hidden="true"></span>
+            <span class="caption-brightness" id="brightnessLabel">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenes-wrap">
+        <div class="scene-heading">
+          <span>Scenes</span>
+          <span class="scene-hint">one tap</span>
+        </div>
+        <div class="scenes" id="scenes" aria-label="Light scenes"></div>
+      </div>
+    </section>
+
+    <section class="controls" id="controls" aria-labelledby="controlsTitle">
+      <header class="panel-head">
+        <div>
+          <p class="eyebrow">LIGHT</p>
+          <h2 id="controlsTitle">Shape the light</h2>
+        </div>
+        <div class="segmented" role="tablist" aria-label="Light mode">
+          <button class="segmented-button is-active" id="colorTab" type="button" role="tab" aria-selected="true" aria-controls="colorPanel" tabindex="0">Color</button>
+          <button class="segmented-button" id="whiteTab" type="button" role="tab" aria-selected="false" aria-controls="whitePanel" tabindex="-1">White</button>
+          <span class="segmented-thumb" id="segmentedThumb" aria-hidden="true"></span>
+        </div>
+      </header>
+
+      <div class="panel-body">
+        <div class="mode-panel" id="colorPanel" role="tabpanel" aria-labelledby="colorTab">
+          <div class="wheel-area">
+            <canvas id="colorWheel" width="640" height="640" aria-label="Color wheel. Drag to choose a color."></canvas>
+            <div class="wheel-marker" id="wheelMarker" aria-hidden="true"></div>
+            <div class="wheel-center-dot" aria-hidden="true"></div>
+          </div>
+
+        </div>
+
+        <div class="mode-panel" id="whitePanel" role="tabpanel" aria-labelledby="whiteTab" hidden>
+          <div class="temp-visual" id="tempVisual" aria-hidden="true">
+            <div class="temp-orb"></div>
+            <div class="temp-lines"><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="range-head">
+            <label for="tempRange">Colour temperature</label>
+            <output id="tempOutput" for="tempRange">4000 K</output>
+          </div>
+          <input class="range range--temp" id="tempRange" type="range" min="2700" max="6500" step="50" value="4000">
+          <div class="range-legend"><span>Warm</span><span>Neutral</span><span>Cool</span></div>
+        </div>
+
+        <div class="color-line" id="colorLine">
+          <span class="color-swatch" id="colorSwatch" aria-hidden="true"></span>
+          <div class="color-copy">
+            <strong id="colorName">Coral</strong>
+            <span class="color-value" id="colorValue">#FF6B6B</span>
+          </div>
+          <button class="tiny-button" id="copyHex" type="button" title="Copy colour value" aria-label="Copy colour value">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-7A1.5 1.5 0 0 0 3 5.5v7A1.5 1.5 0 0 0 4.5 14H6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          </button>
+        </div>
+
+        <div class="control-row" id="brightnessRow">
+          <div class="range-head">
+            <label for="brightnessRange">Brightness</label>
+            <output id="brightnessOutput" for="brightnessRange">100%</output>
+          </div>
+          <input class="range" id="brightnessRange" type="range" min="1" max="100" step="1" value="100">
+        </div>
+
+        <div class="control-row control-row--split" id="actionRow">
+          <div class="select-wrap">
+            <label for="fadeSelect">Fade</label>
+            <select id="fadeSelect">
+              <option value="0">Instant</option>
+              <option value="0.4" selected>Soft</option>
+              <option value="1.2">Slow</option>
+              <option value="3">Drift</option>
+            </select>
+          </div>
+          <button class="save-button" id="saveScene" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Save scene
+          </button>
+        </div>
+
+        <div class="saved-scenes" id="savedScenes" aria-label="Saved scenes" hidden></div>
+      </div>
+
+      <footer class="panel-footer">
+        <span class="command-status" id="commandStatus" role="status" aria-live="polite">Ready when you are.</span>
+        <span class="local-badge" title="Traffic goes directly to the bulb on your network">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8 16 5v4.4c0 3.6-2.5 6.6-6 7.8-3.5-1.2-6-4.2-6-7.8V5l6-2.2Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m7.4 9.8 1.8 1.8 3.5-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Local only
+        </span>
+      </footer>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built for the Shelly Multicolor Bulb E27 Gen 3. This is an independent project, not affiliated with Shelly.</p>
+    <p class="footer-links"><a href="https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/RGBCCT" target="_blank" rel="noopener">API reference</a><span aria-hidden="true">·</span><a href="https://github.com/GeorgeFejer91/shelly-glow" target="_blank" rel="noopener">Source</a></p>
+  </footer>
+
+  <dialog class="dialog" id="connectDialog" aria-labelledby="connectTitle">
+    <form class="dialog-card" id="connectForm" method="dialog" novalidate>
+      <button class="dialog-close" id="connectClose" type="button" aria-label="Close">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+
+      <p class="eyebrow">LOCAL CONNECTION</p>
+      <h2 id="connectTitle">Connect your bulb</h2>
+      <p class="dialog-lede">Enter the address of your Shelly bulb. It stays in this browser and never touches a server.</p>
+
+      <label class="field">
+        <span>Bulb address</span>
+        <input id="hostInput" name="host" type="text" inputmode="url" placeholder="192.168.1.82" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      </label>
+
+      <details class="advanced" id="advancedDetails">
+        <summary>Advanced</summary>
+        <label class="field">
+          <span>Device password <small>only if you enabled authentication</small></span>
+          <input id="passwordInput" name="password" type="password" placeholder="Optional" autocomplete="off">
+        </label>
+      </details>
+
+      <p class="form-error" id="connectError" role="alert"></p>
+
+      <div class="dialog-actions">
+        <button class="button button--ghost" id="demoButton" type="button">Try the demo</button>
+        <button class="button button--primary" id="connectButton" type="submit">
+          <span class="button-label">Connect</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="notice">
+        <p><strong>Chrome may ask for local network access.</strong> Allow it for this site. The controller connects directly to the bulb over your Wi-Fi; GitHub only serves this page.</p>
+      </div>
+
+      <details class="help">
+        <summary>Where do I find the address?</summary>
+        <ol>
+          <li>Open the Shelly Smart Control app and choose your bulb.</li>
+          <li>Go to <em>Settings → Device information</em> and look for the IP address.</li>
+          <li>Or check your router's list of connected devices for a host named <code>shelly...</code>.</li>
+        </ol>
+        <p>The bulb and this computer must be on the same Wi-Fi or LAN. A wired computer on the same router is fine.</p>
+      </details>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="deviceDialog" aria-labelledby="deviceTitle">
+    <div class="dialog-card">
+      <button class="dialog-close" id="deviceClose" type="button" aria-label="Close">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+
+      <p class="eyebrow">DEVICE</p>
+      <h2 id="deviceTitle">Your bulb</h2>
+      <p class="device-name" id="deviceName">Shelly Multicolor Bulb</p>
+
+      <dl class="device-facts">
+        <div><dt>Address</dt><dd id="deviceAddress">—</dd></div>
+        <div><dt>Model</dt><dd id="deviceModel">—</dd></div>
+        <div><dt>Firmware</dt><dd id="deviceFirmware">—</dd></div>
+        <div><dt>Signal</dt><dd id="deviceSignal">—</dd></div>
+        <div><dt>Transport</dt><dd id="deviceTransport">—</dd></div>
+        <div><dt>Latency</dt><dd id="deviceLatency">—</dd></div>
+      </dl>
+
+      <div class="dialog-actions dialog-actions--stack">
+        <a class="button button--ghost" id="openDeviceUi" href="#" target="_blank" rel="noopener">Open the bulb's own UI</a>
+        <button class="button button--ghost" id="refreshDevice" type="button">Refresh status</button>
+        <button class="button button--danger" id="disconnectButton" type="button">Disconnect</button>
+      </div>
+
+      <p class="fineprint">The bulb's own UI is served over HTTP on your local network. Opening it never goes through GitHub.</p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">Glow needs JavaScript to talk to your bulb.</div>
+  </noscript>
+</body>
+</html>

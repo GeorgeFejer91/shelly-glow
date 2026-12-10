@@ -1,0 +1,30 @@
+{
+  "name": "shelly-glow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A private, local-only browser controller for the Shelly Multicolor Bulb E27 Gen 3.",
+  "homepage": "https://georgefejer91.github.io/shelly-glow/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GeorgeFejer91/shelly-glow.git"
+  },
+  "scripts": {
+    "dev": "node scripts/mock-shelly.mjs 8123",
+    "test": "node --test tests/lib.test.mjs",
+    "test:browser": "node scripts/verify-browser.mjs",
+    "test:all": "npm test && npm run test:browser"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "shelly",
+    "shelly-gen3",
+    "multicolor-bulb",
+    "local-network",
+    "webusb",
+    "home-automation"
+  ],
+  "license": "MIT"
+}
