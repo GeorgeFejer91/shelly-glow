@@ -13,6 +13,7 @@
     "dev": "node scripts/mock-shelly.mjs 8123",
     "test": "node --test tests/lib.test.mjs",
     "test:browser": "node scripts/verify-browser.mjs",
+    "test:deployed": "node scripts/verify-deployed.mjs",
     "test:all": "npm test && npm run test:browser"
   },
   "engines": {

@@ -75,11 +75,12 @@ npm run dev
 Open the URL, enter `127.0.0.1:8123` as the bulb address, and press Connect. The mock speaks the same JSON-RPC over WebSocket and HTTP as a real bulb. Or use **Try the demo**.
 
 ```bash
-npm test             # unit tests for the colour/status/RPC helpers
-npm run test:browser # drives the real UI in headless Chrome against the mock
+npm test              # unit tests for the colour/status/RPC helpers
+npm run test:browser  # drives the real UI in headless Chrome against the mock
+npm run test:deployed # smoke-tests the live GitHub Pages URL against a local mock
 ```
 
-The browser test uses the system Chrome. Override it with `CHROME=/path/to/chrome npm run test:browser`. Screenshots are written to `tests/screenshots/` (ignored by git).
+The browser tests use the system Chrome. Override it with `CHROME=/path/to/chrome npm run test:browser`, or point the deployed test at another origin with `DEPLOYED_URL=... npm run test:deployed`. Screenshots are written to `tests/screenshots/` (ignored by git).
 
 ### Layout
 
@@ -92,6 +93,7 @@ site/                 static app deployed to Pages
   sw.js               app-shell cache
 scripts/mock-shelly.mjs   mock Gen3 bulb + static server
 scripts/verify-browser.mjs CDP browser test
+scripts/verify-deployed.mjs  live-site smoke test
 tests/lib.test.mjs    unit tests
 .github/workflows/pages.yml   test, upload site/, deploy to Pages
 ```
